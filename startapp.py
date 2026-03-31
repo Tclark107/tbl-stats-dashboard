@@ -14,13 +14,14 @@ st.title("🏆 Team Boxing League Stats Dashboard")
 # -----------------------------
 @st.cache_data
 def load_data():
-    conn = psycopg2.connect(
-        dbname="tbl_stats",
-        user="postgres",
-        password="password123",
-        host="localhost",
-        port="5432"
-    )
+    #conn = psycopg2.connect(
+    #    dbname=st.secrets["tbl_stats"],
+    #    user=st.secrets["postgres"],
+    #    password=st.secrets["password123"],
+    #    host=st.secrets["localhost"],
+    #    port=st.secrets["5432"]
+    #)
+    conn = psycopg2.connect(st.secrets["DB_URL"])
 
     query = "SELECT * FROM player_stats"
     df = pd.read_sql(query, conn)
