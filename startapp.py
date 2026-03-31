@@ -58,7 +58,7 @@ if selected_fighter != "All":
 # -----------------------------
 col1, col2, col3 = st.columns(3)
 
-col1.metric("Total Matches", len(filtered_df))
+#col1.metric("Total Matches", len(filtered_df))
 col2.metric("Total Points", int(filtered_df["points"].sum()))
 col3.metric("Avg Points", round(filtered_df["points"].mean(), 2) if len(filtered_df) > 0 else 0)
 
